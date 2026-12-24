@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Winter Fair</title>
+    <link rel="stylesheet" href="game.css" />
+  </head>
+  <body>
+    <div id="view">
+      <div id="cross">+</div>
+      <div id="hud"></div>
+      <div id="note" hidden>
+        Apprentice,<br /><br />If she dies, do not wait for me. Take the
+        revolver from my drawer and crank the old engine, at the far end of the
+        fair.<br /><br /><small>Press E to put it down</small>
+      </div>
+      <div id="msg">Click to start</div>
+    </div>
+
+    <nav>
+      <button data-panel="map">Map <kbd>M</kbd></button
+      ><button data-panel="settings">Quick settings <kbd>Q</kbd></button>
+    </nav>
+    <dialog id="panel">
+      <header>
+        <h1></h1>
+        <button id="close" aria-label="Close">×</button>
+      </header>
+      <section id="map">
+        <canvas width="800" height="800"></canvas>
+        <p>▲ You &nbsp; · &nbsp; ◆ Backup engine</p>
+      </section>
+      <section id="settings">
+        <p>
+          WASD to move · Mouse to aim · Click to shoot · R to reload · Esc to
+          pause
+        </p>
+        <p>
+          Press E at the desk or door. Hold E at the lever and backup engine.
+          Release it to defend yourself.
+        </p>
+        <div id="sliders"></div>
+        <button id="reset">Restart run</button>
+      </section>
+    </dialog>
+    <script src="game.js"></script>
+  </body>
+</html>
