@@ -24,20 +24,68 @@
       <footer>Demo <span>◆</span> Keyboard &amp; mouse</footer>
     </main>
     <div id="view" inert>
-      <div id="cross">+</div>
+      <div id="damage"></div>
+      <div id="cross"><i></i></div>
+      <div id="threat" hidden></div>
+      <div id="pop"></div>
+      <div id="objective" hidden>
+        <span id="heading"></span><strong id="goal"></strong>
+      </div>
+      <div id="tip" hidden></div>
+      <div id="timing" hidden>
+        <span id="timingLabel"></span>
+        <div><i></i><b></b></div>
+      </div>
+      <div id="drive" hidden>
+        <div id="progress"></div>
+        <div id="stages"><i></i><i></i><i></i></div>
+        <small id="defend"></small>
+      </div>
       <div id="warning" hidden></div>
-      <div id="hud"></div>
+      <div id="hud">
+        <div id="vitals">
+          <div>
+            <span>Health</span>
+            <div class="track"><i id="life"></i></div>
+            <b id="hp"></b>
+          </div>
+          <div>
+            <span>Oil</span>
+            <div class="track"><i id="oil"></i></div>
+            <b id="reserve"></b>
+          </div>
+          <div id="sprint">
+            <span>Shift</span>
+            <div class="track"><i id="stamina"></i></div>
+          </div>
+        </div>
+        <div id="loadout">
+          <div id="kit"></div>
+          <div id="rounds"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div id="ammo"></div>
+          <div id="push"></div>
+        </div>
+        <div id="points"></div>
+      </div>
+      <section id="end" hidden>
+        <div class="ornament">✦</div>
+        <h2 id="verdict"></h2>
+        <div id="tally"></div>
+        <div id="summary"></div>
+        <div id="lesson"></div>
+        <div id="again">Click to play again</div>
+      </section>
       <div id="note" hidden>
         <em>A worn note in Whitlock’s coat</em><br /><br />Whitlock, if you hear
         the tune change, stop the carousel. Whatever it takes.<br /><br /><small
-          >Press E to put it down</small
-        >
+          id="putAway"
+        ></small>
       </div>
       <div id="msg">Click to start</div>
     </div>
 
     <nav hidden>
-      <button id="fade">Test lamp <kbd>L</kbd></button>
+      <button id="fade">Lamp preview <kbd>L</kbd></button>
       <button data-panel="map">Map <kbd>M</kbd></button
       ><button data-panel="settings">Quick settings <kbd>Q</kbd></button>
     </nav>
@@ -53,19 +101,21 @@
           role="img"
           aria-label="Fair map"
         ></canvas>
-        <div class="key"><b>━ Public</b><b>┄ Backstage</b></div>
+        <div class="key">
+          <b>━ Midway · Faster reload</b><b>┄ Backstage · Faster crank</b>
+        </div>
         <p><span>▲ You</span> &nbsp;·&nbsp; <strong id="location"></strong></p>
       </section>
       <section id="settings">
         <p>
-          WASD to move · Mouse to aim · Click to shoot · R to reload · Esc to
+          WASD move · Shift sprint · Space shove · Click fire · R reload · Esc
           pause
         </p>
         <p>
-          Press E at the coat or door. Hold E at the lever and carousel engine.
-          Release it to defend yourself. L previews lamp fade. Look for glowing
-          stores and press E by the oil. After the engine starts, press E at the
-          red stop button.
+          Tap R again in the gold zone to reload early. A miss finishes
+          normally. L tests lamp fade. E refills near oil bottles. Follow the
+          tracks in the snow. Hold E at the old engine. Each third locks in.
+          Release to fight, then press E at STOP.
         </p>
         <div id="sliders"></div>
         <button id="reset">Restart run</button>
