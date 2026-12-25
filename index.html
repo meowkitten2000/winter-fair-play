@@ -6,22 +6,38 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <title>Winter Fair</title>
+    <title>Winter Fair · Demo</title>
+    <link rel="preload" as="image" href="winter-fair.png" />
     <link rel="stylesheet" href="game.css" />
   </head>
   <body>
-    <div id="view">
+    <main id="opening">
+      <div id="snow" aria-hidden="true"></div>
+      <section id="title-screen" aria-labelledby="game-title">
+        <div class="ornament">✦</div>
+        <h1 id="game-title">Winter<br /><span>Fair</span></h1>
+        <div class="menu-actions">
+          <button id="play" class="primary">Play</button>
+          <button id="skip">Skip intro</button>
+        </div>
+      </section>
+      <footer>Demo <span>◆</span> Keyboard &amp; mouse</footer>
+    </main>
+    <div id="view" inert>
       <div id="cross">+</div>
+      <div id="warning" hidden></div>
       <div id="hud"></div>
       <div id="note" hidden>
-        Apprentice,<br /><br />If she dies, do not wait for me. Take the
-        revolver from my drawer and crank the old engine on the north side of
-        the carousel.<br /><br /><small>Press E to put it down</small>
+        <em>A worn note in Whitlock’s coat</em><br /><br />Whitlock, if you hear
+        the tune change, stop the carousel. Whatever it takes.<br /><br /><small
+          >Press E to put it down</small
+        >
       </div>
       <div id="msg">Click to start</div>
     </div>
 
-    <nav>
+    <nav hidden>
+      <button id="fade">Test lamp <kbd>L</kbd></button>
       <button data-panel="map">Map <kbd>M</kbd></button
       ><button data-panel="settings">Quick settings <kbd>Q</kbd></button>
     </nav>
@@ -46,11 +62,14 @@
           pause
         </p>
         <p>
-          Press E at the desk or door. Hold E at the lever and carousel engine.
-          Release it to defend yourself.
+          Press E at the coat or door. Hold E at the lever and carousel engine.
+          Release it to defend yourself. L previews lamp fade. Look for glowing
+          stores and press E by the oil. After the engine starts, press E at the
+          red stop button.
         </p>
         <div id="sliders"></div>
         <button id="reset">Restart run</button>
+        <button id="title-return">Title screen</button>
       </section>
     </dialog>
     <script src="game.js"></script>
